@@ -1,0 +1,258 @@
+{% extends "base.html" %}
+
+{% block title %}关于 - 智能消费记录解析器{% endblock %}
+
+{% block extra_css %}
+<style>
+    .feature-card {
+        background: var(--light-bg);
+        border-radius: 15px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        border-left: 4px solid var(--primary-color);
+        transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .feature-icon {
+        font-size: 2rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+    }
+
+    .usage-step {
+        background: white;
+        border-radius: 10px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        border: 2px solid #e9ecef;
+        transition: all 0.3s ease;
+    }
+
+    .usage-step:hover {
+        border-color: var(--primary-color);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.1);
+    }
+
+    .step-number {
+        background: var(--primary-color);
+        color: white;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin-right: 1rem;
+    }
+
+    .category-badge {
+        background: var(--warning-color);
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        margin: 0.25rem;
+        display: inline-block;
+    }
+
+    .tech-stack {
+        background: var(--light-bg);
+        border-radius: 15px;
+        padding: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .tech-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+
+    .tech-icon {
+        width: 40px;
+        height: 40px;
+        background: var(--primary-color);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        margin-right: 1rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4"><i class="fas fa-info-circle"></i> 应用介绍</h2>
+        <p class="lead">
+            智能消费记录解析器是一个基于AI技术的智能工具，能够自动分析您的消费记录文本，
+            提取出商品名称、消费金额和消费类别等关键信息，帮助您更好地管理个人财务。
+        </p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <h3 class="mb-3"><i class="fas fa-star"></i> 主要功能</h3>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-brain"></i>
+            </div>
+            <h5>智能解析</h5>
+            <p>使用先进的AI技术，准确识别消费记录中的关键信息，包括商品名称、金额和类别。</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-tags"></i>
+            </div>
+            <h5>自动分类</h5>
+            <p>自动将消费记录归类为餐饮、交通、购物、娱乐、医疗、教育等不同类别。</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-mobile-alt"></i>
+            </div>
+            <h5>响应式设计</h5>
+            <p>支持各种设备访问，包括手机、平板和电脑，提供一致的用户体验。</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <h3 class="mb-3"><i class="fas fa-play-circle"></i> 使用方法</h3>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="usage-step">
+            <span class="step-number">1</span>
+            <strong>输入消费记录</strong>
+            <p class="mb-0 mt-2">在文本框中输入您的消费记录，例如："昨天用美团外卖点了份麦当劳，花了45.5元"</p>
+        </div>
+        <div class="usage-step">
+            <span class="step-number">2</span>
+            <strong>点击解析按钮</strong>
+            <p class="mb-0 mt-2">点击"开始解析"按钮，AI将自动分析您的消费记录</p>
+        </div>
+        <div class="usage-step">
+            <span class="step-number">3</span>
+            <strong>查看解析结果</strong>
+            <p class="mb-0 mt-2">系统将显示提取的商品名称、消费金额和消费类别</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <h3 class="mb-3"><i class="fas fa-list"></i> 支持的消费类别</h3>
+        <div class="mb-3">
+            <span class="category-badge">餐饮</span>
+            <span class="category-badge">交通</span>
+            <span class="category-badge">购物</span>
+            <span class="category-badge">娱乐</span>
+            <span class="category-badge">医疗</span>
+            <span class="category-badge">教育</span>
+            <span class="category-badge">其他</span>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <h3 class="mb-3"><i class="fas fa-lightbulb"></i> 使用示例</h3>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h6 class="card-title"><i class="fas fa-utensils"></i> 餐饮类</h6>
+                        <p class="card-text">"昨天用美团外卖点了份麦当劳，花了45.5元"</p>
+                        <small class="text-muted">解析结果：麦当劳套餐 | ¥45.5 | 餐饮</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h6 class="card-title"><i class="fas fa-car"></i> 交通类</h6>
+                        <p class="card-text">"今天打车去公司，车费32元"</p>
+                        <small class="text-muted">解析结果：打车 | ¥32 | 交通</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="tech-stack">
+    <h3 class="mb-3"><i class="fas fa-cogs"></i> 技术栈</h3>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="tech-item">
+                <div class="tech-icon">
+                    <i class="fab fa-python"></i>
+                </div>
+                <div>
+                    <strong>Python Flask</strong><br>
+                    <small class="text-muted">后端框架</small>
+                </div>
+            </div>
+            <div class="tech-item">
+                <div class="tech-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                    <strong>豆包AI</strong><br>
+                    <small class="text-muted">自然语言处理</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="tech-item">
+                <div class="tech-icon">
+                    <i class="fab fa-html5"></i>
+                </div>
+                <div>
+                    <strong>HTML5/CSS3</strong><br>
+                    <small class="text-muted">前端界面</small>
+                </div>
+            </div>
+            <div class="tech-item">
+                <div class="tech-icon">
+                    <i class="fab fa-js"></i>
+                </div>
+                <div>
+                    <strong>JavaScript</strong><br>
+                    <small class="text-muted">交互逻辑</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12 text-center">
+        <a href="/" class="btn btn-primary">
+            <i class="fas fa-arrow-left"></i> 返回首页
+        </a>
+    </div>
+</div>
+{% endblock %}

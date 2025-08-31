@@ -1,0 +1,2 @@
+# 豆包API配置
+DOUBAO_API_KEY = "541b3f06-5406-43bc-aebe-3d941c018355"

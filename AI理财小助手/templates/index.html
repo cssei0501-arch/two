@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能消费记录解析器</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --light-bg: #f8f9fa;
+            --dark-bg: #343a40;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .main-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            margin: 2rem auto;
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: #6c757d;
+            font-size: 1.1rem;
+        }
+
+        .input-section {
+            background: var(--light-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-control {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 1rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            transform: none;
+        }
+
+        .result-section {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .result-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .result-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            color: white;
+            font-weight: bold;
+        }
+
+        .icon-item { background: var(--primary-color); }
+        .icon-amount { background: var(--success-color); }
+        .icon-category { background: var(--warning-color); }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .example-section {
+            background: var(--light-bg);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .example-item {
+            background: white;
+            border-radius: 8px;
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .example-item:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+            
+            .input-section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-container">
+            <!-- 头部 -->
+            <div class="header">
+                <h1><i class="fas fa-receipt"></i> 智能消费记录解析器</h1>
+                <p>输入您的消费记录，AI将自动提取商品、金额和类别信息</p>
+            </div>
+
+            <!-- 输入区域 -->
+            <div class="input-section">
+                <div class="mb-3">
+                    <label for="expenseText" class="form-label">
+                        <i class="fas fa-edit"></i> 消费记录文本
+                    </label>
+                    <textarea 
+                        class="form-control" 
+                        id="expenseText" 
+                        rows="4" 
+                        placeholder="例如：昨天用美团外卖点了份麦当劳，花了45.5元"
+                        required></textarea>
+                </div>
+                <div class="d-grid">
+                    <button type="button" class="btn btn-primary" id="parseBtn">
+                        <i class="fas fa-magic"></i> 开始解析
+                    </button>
+                </div>
+            </div>
+
+            <!-- 加载动画 -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>AI正在分析您的消费记录...</p>
+            </div>
+
+            <!-- 错误信息 -->
+            <div class="error-message" id="errorMessage"></div>
+
+            <!-- 结果区域 -->
+            <div class="result-section" id="resultSection">
+                <h3 class="mb-3"><i class="fas fa-chart-pie"></i> 解析结果</h3>
+                <div class="result-card">
+                    <div class="result-item">
+                        <div class="result-icon icon-item">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div>
+                            <strong>商品/服务：</strong>
+                            <span id="resultItem">-</span>
+                        </div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-icon icon-amount">
+                            <i class="fas fa-yen-sign"></i>
+                        </div>
+                        <div>
+                            <strong>消费金额：</strong>
+                            <span id="resultAmount">-</span>
+                        </div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-icon icon-category">
+                            <i class="fas fa-tags"></i>
+                        </div>
+                        <div>
+                            <strong>消费类别：</strong>
+                            <span id="resultCategory">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 示例区域 -->
+            <div class="example-section">
+                <h5><i class="fas fa-lightbulb"></i> 示例消费记录</h5>
+                <p class="text-muted">点击以下示例快速体验：</p>
+                <div class="example-item" onclick="setExample('昨天用美团外卖点了份麦当劳，花了45.5元')">
+                    <i class="fas fa-utensils"></i> 昨天用美团外卖点了份麦当劳，花了45.5元
+                </div>
+                <div class="example-item" onclick="setExample('今天打车去公司，车费32元')">
+                    <i class="fas fa-car"></i> 今天打车去公司，车费32元
+                </div>
+                <div class="example-item" onclick="setExample('在超市买了牛奶和面包，总共28.5元')">
+                    <i class="fas fa-shopping-basket"></i> 在超市买了牛奶和面包，总共28.5元
+                </div>
+                <div class="example-item" onclick="setExample('看电影花了60元，还买了爆米花15元')">
+                    <i class="fas fa-film"></i> 看电影花了60元，还买了爆米花15元
+                </div>
+            </div>
+
+            <!-- 页脚 -->
+            <div class="footer">
+                <p>Powered by 豆包AI | 智能消费记录解析服务</p>
+                <div class="mt-2">
+                    <a href="/about" class="text-decoration-none text-muted">
+                        <i class="fas fa-info-circle"></i> 关于应用
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 全局变量
+        let isProcessing = false;
+
+        // DOM元素
+        const expenseText = document.getElementById('expenseText');
+        const parseBtn = document.getElementById('parseBtn');
+        const loading = document.getElementById('loading');
+        const errorMessage = document.getElementById('errorMessage');
+        const resultSection = document.getElementById('resultSection');
+        const resultItem = document.getElementById('resultItem');
+        const resultAmount = document.getElementById('resultAmount');
+        const resultCategory = document.getElementById('resultCategory');
+
+        // 设置示例文本
+        function setExample(text) {
+            expenseText.value = text;
+            expenseText.focus();
+        }
+
+        // 显示错误信息
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+            setTimeout(() => {
+                errorMessage.style.display = 'none';
+            }, 5000);
+        }
+
+        // 显示加载状态
+        function showLoading() {
+            loading.style.display = 'block';
+            resultSection.style.display = 'none';
+            errorMessage.style.display = 'none';
+            parseBtn.disabled = true;
+            parseBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 解析中...';
+        }
+
+        // 隐藏加载状态
+        function hideLoading() {
+            loading.style.display = 'none';
+            parseBtn.disabled = false;
+            parseBtn.innerHTML = '<i class="fas fa-magic"></i> 开始解析';
+        }
+
+        // 显示结果
+        function showResult(data) {
+            resultItem.textContent = data.item || '-';
+            resultAmount.textContent = `¥${data.amount || '-'}`;
+            resultCategory.textContent = data.category || '-';
+            resultSection.style.display = 'block';
+        }
+
+        // 解析消费记录
+        async function parseExpense() {
+            const text = expenseText.value.trim();
+            
+            if (!text) {
+                showError('请输入消费记录文本');
+                return;
+            }
+
+            if (isProcessing) {
+                return;
+            }
+
+            isProcessing = true;
+            showLoading();
+
+            try {
+                const response = await fetch('/process', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ text: text })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showResult(data);
+                } else {
+                    showError(data.error || '解析失败，请重试');
+                }
+            } catch (error) {
+                console.error('请求错误:', error);
+                showError('网络错误，请检查连接后重试');
+            } finally {
+                hideLoading();
+                isProcessing = false;
+            }
+        }
+
+        // 事件监听器
+        parseBtn.addEventListener('click', parseExpense);
+
+        // 回车键提交
+        expenseText.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                parseExpense();
+            }
+        });
+
+        // 页面加载完成后的初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 自动聚焦到输入框
+            expenseText.focus();
+            
+            // 添加输入框动画效果
+            expenseText.addEventListener('input', function() {
+                if (this.value.trim()) {
+                    this.style.borderColor = 'var(--success-color)';
+                } else {
+                    this.style.borderColor = '#e9ecef';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
